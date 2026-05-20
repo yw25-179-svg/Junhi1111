@@ -1,245 +1,284 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <title>교사 직업 소개</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>전자공학 진로 웹사이트</title>
 
-  <style>
-    body {
-      margin: 0;
-      font-family: "맑은 고딕", Arial, sans-serif;
-      background-color: #f5f7fa;
-      color: #333;
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Pretendard', sans-serif;
     }
 
-    header {
-      background-color: #4a90e2;
-      color: white;
-      text-align: center;
-      padding: 40px 20px;
+    body{
+        background:#f4f7fb;
+        color:#222;
+        line-height:1.6;
     }
 
-    header h1 {
-      margin: 0;
-      font-size: 36px;
+    header{
+        background:linear-gradient(135deg,#0f172a,#2563eb);
+        color:white;
+        text-align:center;
+        padding:80px 20px;
     }
 
-    header p {
-      font-size: 18px;
-      margin-top: 10px;
+    header h1{
+        font-size:48px;
+        margin-bottom:15px;
     }
 
-    nav {
-      background-color: white;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      padding: 15px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-      position: sticky;
-      top: 0;
+    header p{
+        font-size:20px;
+        opacity:0.9;
     }
 
-    nav button {
-      border: none;
-      background-color: #e9f2ff;
-      padding: 12px 20px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-size: 15px;
+    nav{
+        background:#111827;
+        padding:15px;
+        position:sticky;
+        top:0;
+        z-index:1000;
     }
 
-    nav button:hover {
-      background-color: #4a90e2;
-      color: white;
+    nav ul{
+        display:flex;
+        justify-content:center;
+        list-style:none;
+        gap:30px;
+        flex-wrap:wrap;
     }
 
-    nav button.active {
-      background-color: #4a90e2;
-      color: white;
+    nav a{
+        color:white;
+        text-decoration:none;
+        font-weight:bold;
+        transition:0.3s;
     }
 
-    section {
-      display: none;
-      max-width: 900px;
-      margin: 30px auto;
-      background-color: white;
-      padding: 30px;
-      border-radius: 15px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    nav a:hover{
+        color:#60a5fa;
     }
 
-    section.active {
-      display: block;
+    section{
+        max-width:1100px;
+        margin:auto;
+        padding:70px 20px;
     }
 
-    h2 {
-      color: #4a90e2;
-      border-bottom: 2px solid #4a90e2;
-      padding-bottom: 10px;
+    .title{
+        font-size:36px;
+        margin-bottom:30px;
+        color:#1e3a8a;
+        text-align:center;
     }
 
-    p {
-      line-height: 1.8;
-      font-size: 17px;
+    .card-container{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+        gap:25px;
     }
 
-    ul {
-      line-height: 2;
-      font-size: 17px;
+    .card{
+        background:white;
+        border-radius:18px;
+        padding:25px;
+        box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        transition:0.3s;
     }
 
-    .image-box {
-      text-align: center;
-      margin-top: 20px;
+    .card:hover{
+        transform:translateY(-8px);
     }
 
-    .image-box img {
-      width: 80%;
-      max-width: 500px;
-      border-radius: 15px;
+    .roadmap{
+        display:flex;
+        flex-wrap:wrap;
+        gap:20px;
+        justify-content:center;
     }
 
-    .card-container {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-top: 20px;
+    .step{
+        background:#2563eb;
+        color:white;
+        padding:25px;
+        border-radius:15px;
+        width:220px;
+        text-align:center;
     }
 
-    .card {
-      flex: 1;
-      min-width: 220px;
-      background-color: #f0f6ff;
-      padding: 20px;
-      border-radius: 12px;
-      text-align: center;
+    .skills{
+        display:flex;
+        flex-wrap:wrap;
+        gap:15px;
+        justify-content:center;
     }
 
-    .card h3 {
-      color: #2f6fb3;
+    .skill{
+        background:#dbeafe;
+        color:#1e3a8a;
+        padding:12px 20px;
+        border-radius:30px;
+        font-weight:bold;
     }
 
-    footer {
-      text-align: center;
-      padding: 20px;
-      background-color: #333;
-      color: white;
-      margin-top: 40px;
+    footer{
+        background:#0f172a;
+        color:white;
+        text-align:center;
+        padding:30px;
+        margin-top:50px;
     }
-  </style>
+
+    button{
+        margin-top:20px;
+        padding:12px 24px;
+        border:none;
+        border-radius:10px;
+        background:#2563eb;
+        color:white;
+        font-size:16px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    button:hover{
+        background:#1d4ed8;
+    }
+
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>교사 직업 소개</h1>
-    <p>학생들의 꿈과 성장을 함께 만들어가는 직업</p>
-  </header>
+<header>
+    <h1>전자공학 진로 가이드</h1>
+    <p>미래 기술을 설계하는 전자공학자의 길</p>
+    <button onclick="showMessage()">나의 목표 보기</button>
+</header>
 
-  <nav>
-    <button class="tab-button active" onclick="showTab('intro')">직업 소개</button>
-    <button class="tab-button" onclick="showTab('work')">하는 일</button>
-    <button class="tab-button" onclick="showTab('ability')">필요한 능력</button>
-    <button class="tab-button" onclick="showTab('path')">되는 방법</button>
-    <button class="tab-button" onclick="showTab('future')">전망과 가치</button>
-  </nav>
-
-  <section id="intro" class="active">
-    <h2>교사란?</h2>
-    <p>
-      교사는 학생들에게 지식을 가르치고, 올바른 인성과 태도를 기를 수 있도록 돕는 직업입니다.
-      단순히 교과 내용을 전달하는 사람을 넘어 학생들이 자신의 꿈을 찾고 성장할 수 있도록 이끌어 주는 중요한 역할을 합니다.
-    </p>
-
-    <div class="image-box">
-      <img src="teacher.jpg" alt="교사 이미지">
-    </div>
-  </section>
-
-  <section id="work">
-    <h2>교사가 하는 일</h2>
+<nav>
     <ul>
-      <li>학생들에게 교과 내용을 가르칩니다.</li>
-      <li>학생들의 생활 습관과 인성을 지도합니다.</li>
-      <li>시험, 수행평가, 과제 등을 통해 학습 상태를 평가합니다.</li>
-      <li>진로 상담을 통해 학생들이 미래를 준비하도록 돕습니다.</li>
-      <li>학급 운영, 학교 행사, 동아리 활동 등을 지도합니다.</li>
+        <li><a href="#about">전자공학</a></li>
+        <li><a href="#skills">필요 역량</a></li>
+        <li><a href="#roadmap">진로 로드맵</a></li>
+        <li><a href="#jobs">관련 직업</a></li>
     </ul>
-  </section>
+</nav>
 
-  <section id="ability">
-    <h2>교사에게 필요한 능력</h2>
+<section id="about">
+    <h2 class="title">전자공학이란?</h2>
 
     <div class="card-container">
-      <div class="card">
-        <h3>의사소통 능력</h3>
-        <p>학생들과 잘 대화하고 이해하는 능력이 필요합니다.</p>
-      </div>
+        <div class="card">
+            <h3>반도체</h3>
+            <p>
+                스마트폰, 컴퓨터, AI 기술의 핵심 부품을 설계하고 개발합니다.
+            </p>
+        </div>
 
-      <div class="card">
-        <h3>전문 지식</h3>
-        <p>가르치는 과목에 대한 깊은 이해가 필요합니다.</p>
-      </div>
+        <div class="card">
+            <h3>임베디드 시스템</h3>
+            <p>
+                자동차, 드론, 로봇 내부의 전자 제어 시스템을 개발합니다.
+            </p>
+        </div>
 
-      <div class="card">
-        <h3>책임감</h3>
-        <p>학생들의 성장에 책임감을 가지고 지도해야 합니다.</p>
-      </div>
-
-      <div class="card">
-        <h3>공감 능력</h3>
-        <p>학생들의 고민과 감정을 이해하는 태도가 중요합니다.</p>
-      </div>
+        <div class="card">
+            <h3>통신 기술</h3>
+            <p>
+                5G·6G와 같은 무선통신 기술을 연구합니다.
+            </p>
+        </div>
     </div>
-  </section>
+</section>
 
-  <section id="path">
-    <h2>교사가 되는 방법</h2>
+<section id="skills">
+    <h2 class="title">전자공학에 필요한 역량</h2>
+
+    <div class="skills">
+        <div class="skill">수학</div>
+        <div class="skill">물리</div>
+        <div class="skill">프로그래밍</div>
+        <div class="skill">논리적 사고</div>
+        <div class="skill">문제 해결 능력</div>
+        <div class="skill">창의성</div>
+    </div>
+</section>
+
+<section id="roadmap">
+    <h2 class="title">진로 로드맵</h2>
+
+    <div class="roadmap">
+        <div class="step">
+            <h3>고등학교</h3>
+            <p>
+                수학·물리 집중 학습<br>
+                코딩 기초 익히기
+            </p>
+        </div>
+
+        <div class="step">
+            <h3>대학교</h3>
+            <p>
+                전자회로<br>
+                반도체 공학<br>
+                임베디드 시스템
+            </p>
+        </div>
+
+        <div class="step">
+            <h3>진로 선택</h3>
+            <p>
+                반도체 엔지니어<br>
+                로봇 개발자<br>
+                AI 하드웨어 연구원
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="jobs">
+    <h2 class="title">관련 직업</h2>
+
+    <div class="card-container">
+        <div class="card">
+            <h3>반도체 엔지니어</h3>
+            <p>
+                CPU, 메모리 반도체 설계 및 제조 기술 개발
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>로봇 엔지니어</h3>
+            <p>
+                센서와 제어 시스템을 활용한 로봇 제작
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>통신 엔지니어</h3>
+            <p>
+                무선통신 및 네트워크 기술 연구
+            </p>
+        </div>
+    </div>
+</section>
+
+<footer>
     <p>
-      교사가 되기 위해서는 보통 사범대학이나 교육대학에 진학하거나,
-      일반 대학에서 교직 과정을 이수해야 합니다.
-      이후 교원 자격증을 취득하고 임용시험에 합격하면 국공립학교 교사가 될 수 있습니다.
+        "전자공학은 미래 기술의 중심이다."
     </p>
+</footer>
 
-    <ul>
-      <li>초등교사: 교육대학교 진학</li>
-      <li>중등교사: 사범대학 또는 교직 이수</li>
-      <li>교원 자격증 취득</li>
-      <li>교원 임용시험 준비 및 합격</li>
-    </ul>
-  </section>
-
-  <section id="future">
-    <h2>교사의 전망과 가치</h2>
-    <p>
-      인공지능과 디지털 기술이 발전해도 학생을 이해하고 정서적으로 지지하는 교사의 역할은 여전히 중요합니다.
-      앞으로의 교사는 지식을 전달하는 사람뿐만 아니라 학생의 진로를 함께 고민하고,
-      창의력과 문제 해결력을 키워 주는 조력자의 역할을 하게 될 것입니다.
-    </p>
-  </section>
-
-  <footer>
-    <p>© 2026 나의 진로 소개 웹사이트</p>
-  </footer>
-
-  <script>
-    function showTab(tabId) {
-      const sections = document.querySelectorAll("section");
-      const buttons = document.querySelectorAll(".tab-button");
-
-      sections.forEach(section => {
-        section.classList.remove("active");
-      });
-
-      buttons.forEach(button => {
-        button.classList.remove("active");
-      });
-
-      document.getElementById(tabId).classList.add("active");
-      event.target.classList.add("active");
-    }
-  </script>
+<script>
+function showMessage(){
+    alert("나의 목표: 미래 반도체 기술을 개발하는 전자공학자가 되는 것!");
+}
+</script>
 
 </body>
 </html>
